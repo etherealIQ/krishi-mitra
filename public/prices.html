@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!-- Market Prices page: real prices from Agmarknet (Govt. of India) with the highest and lowest APMC for each commodity. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Prices | Krishi Mitra</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <h1 id="websiteName">🌿 Krishi Mitra</h1>
+
+        <nav>
+            <a href="index.html" id="navHome">Home</a>
+            <a href="prices.html" id="navPrices" class="active">Market Prices</a>
+            <a href="crops.html" id="navCrops">Crop Advisory</a>
+            <a href="schemes.html" id="navSchemes">Schemes</a>
+            <a href="weather.html" id="navWeather">Weather</a>
+
+            <button id="languageButton">ಕನ್ನಡ</button>
+        </nav>
+
+    </header>
+
+
+    <main class="page">
+
+        <p class="eyebrow" id="pageLabel">MARKET INTELLIGENCE</p>
+        <h2 id="pageHeading">Market Prices</h2>
+        <p class="page-intro" id="pageIntro">Minimum, maximum and average price per quintal.</p>
+
+        <p class="notice" id="dataNotice">Real data: wholesale mandi prices from Agmarknet (Government of India), through data.gov.in.</p>
+
+        <p class="notice hidden" id="stateNotice"></p>
+
+        <div class="filter-row">
+            <label for="stateSelect" id="stateLabel">State</label>
+            <select id="stateSelect"></select>
+
+            <label for="commoditySelect" id="selectLabel">Commodity</label>
+            <select id="commoditySelect"></select>
+        </div>
+
+        <p class="message" id="priceMessage"></p>
+
+        <table id="priceTable">
+            <thead>
+                <tr>
+                    <th id="colCommodity">Commodity</th>
+                    <th id="colMin">Minimum</th>
+                    <th id="colMax">Maximum</th>
+                    <th id="colAvg">Average</th>
+                    <th id="colUpdated">Last Updated</th>
+                </tr>
+            </thead>
+            <tbody id="priceBody"></tbody>
+        </table>
+
+        <h3 id="analysisHeading">Highest and lowest APMC for each commodity</h3>
+        <p class="small-note" id="analysisIntro">Compared by the modal price (the price at which most trades were made).</p>
+
+        <table id="analysisTable">
+            <thead>
+                <tr>
+                    <th id="colAnCommodity">Commodity</th>
+                    <th id="colHighMarket">Highest price APMC</th>
+                    <th id="colHighPrice">Price (₹)</th>
+                    <th id="colLowMarket">Lowest price APMC</th>
+                    <th id="colLowPrice">Price (₹)</th>
+                    <th id="colMarkets">Markets</th>
+                </tr>
+            </thead>
+            <tbody id="analysisBody"></tbody>
+        </table>
+
+        <p class="small-note" id="priceSource">Source: Agmarknet. Prices in ₹ per quintal. Average is the average of the modal prices.</p>
+
+    </main>
+
+    <footer>
+        <h2>🌿 Krishi Mitra</h2>
+        <p id="footerTagline">Your Trusted Companion in Agriculture</p>
+        <p id="footerCopy">© 2026 Krishi Mitra</p>
+        <p><a href="login.html" id="footerAdmin" class="footer-admin">Admin Login</a></p>
+    </footer>
+
+    <script src="js/language.js"></script>
+    <script src="js/prices.js"></script>
+
+</body>
+</html>

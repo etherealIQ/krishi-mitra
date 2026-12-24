@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- Government Schemes page: farmer schemes with eligibility, documents, steps and where to apply (data from MySQL). -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Schemes | Krishi Mitra</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <h1 id="websiteName">🌿 Krishi Mitra</h1>
+
+        <nav>
+            <a href="index.html" id="navHome">Home</a>
+            <a href="prices.html" id="navPrices">Market Prices</a>
+            <a href="crops.html" id="navCrops">Crop Advisory</a>
+            <a href="schemes.html" id="navSchemes" class="active">Schemes</a>
+            <a href="weather.html" id="navWeather">Weather</a>
+
+            <button id="languageButton">ಕನ್ನಡ</button>
+        </nav>
+
+    </header>
+
+
+    <main class="page">
+
+        <p class="eyebrow" id="pageLabel">SUPPORT</p>
+        <h2 id="pageHeading">Government Schemes</h2>
+        <p class="page-intro" id="pageIntro">Choose a scheme to see what it does, who can apply, the documents needed and how to apply.</p>
+
+        <p class="message" id="schemeMessage"></p>
+
+        <div class="choice-list" id="schemeList"></div>
+
+        <div class="detail-card" id="schemeDetail"></div>
+
+        <p class="small-note" id="schemeNote">Rules and amounts can change. Please confirm details on the official website or at your nearest agriculture office before applying.</p>
+
+    </main>
+
+    <footer>
+        <h2>🌿 Krishi Mitra</h2>
+        <p id="footerTagline">Your Trusted Companion in Agriculture</p>
+        <p id="footerCopy">© 2026 Krishi Mitra</p>
+        <p><a href="login.html" id="footerAdmin" class="footer-admin">Admin Login</a></p>
+    </footer>
+
+    <script src="js/language.js"></script>
+    <script src="js/schemes.js"></script>
+
+</body>
+</html>

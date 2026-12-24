@@ -1,0 +1,21 @@
+{
+  "name": "krishi-mitra",
+  "version": "1.0.0",
+  "description": "Krishi Mitra - Your Trusted Companion in Agriculture",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.3.0",
+    "mysql": "^2.18.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

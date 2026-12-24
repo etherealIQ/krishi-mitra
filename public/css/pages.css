@@ -1,0 +1,431 @@
+/* Styles for the inner pages: prices, crops, schemes and weather.
+   Uses the same colours as style.css. */
+
+.page {
+    padding: 70px 8% 90px;
+    min-height: 70vh;
+}
+
+.page h2 {
+    font-size: 38px;
+    margin: 10px 0 12px;
+}
+
+.page h3 {
+    font-size: 22px;
+    margin: 40px 0 12px;
+    color: #263D30;
+}
+
+.page-intro {
+    color: #536052;
+    line-height: 1.6;
+    max-width: 700px;
+    margin-bottom: 25px;
+}
+
+.notice {
+    background-color: #E3E9D8;
+    border: 1px solid #A8C477;
+    color: #263D30;
+    padding: 13px 18px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.message {
+    color: #536052;
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+.small-note {
+    color: #536052;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 20px 0 10px;
+    max-width: 800px;
+}
+
+.filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.filter-row label {
+    font-size: 14px;
+    color: #263D30;
+}
+
+select {
+    max-width: 100%;
+    padding: 9px 14px;
+    border: 1px solid #D5DACB;
+    border-radius: 8px;
+    background-color: #E8EADF;
+    color: #14251D;
+    font-size: 14px;
+}
+
+
+/* Tables */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #E8EADF;
+    border: 1px solid #D5DACB;
+    margin-top: 10px;
+}
+
+th {
+    background-color: #263D30;
+    color: #F1F0E8;
+    text-align: left;
+    padding: 13px 16px;
+    font-size: 13px;
+}
+
+td {
+    padding: 12px 16px;
+    font-size: 14px;
+    border-bottom: 1px solid #D5DACB;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #F1F0E8;
+}
+
+
+/* Buttons used to choose a crop or a scheme */
+
+.choice-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.choice-list button {
+    background-color: #E8EADF;
+    border: 1px solid #D5DACB;
+    color: #14251D;
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.choice-list button:hover {
+    border-color: #71864B;
+}
+
+.choice-list button.active {
+    background-color: #263D30;
+    color: #F1F0E8;
+    border-color: #263D30;
+}
+
+
+/* Detail card for a crop or a scheme */
+
+.detail-card {
+    background-color: #E8EADF;
+    border: 1px solid #D5DACB;
+    border-radius: 12px;
+    padding: 30px;
+    max-width: 900px;
+}
+
+.detail-card h3 {
+    margin-top: 0;
+    font-size: 26px;
+}
+
+.detail-card h4 {
+    margin: 22px 0 8px;
+    color: #263D30;
+}
+
+.detail-card p {
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+.detail-card ul,
+.detail-card ol {
+    margin-left: 22px;
+    line-height: 1.8;
+}
+
+.detail-card a {
+    color: #52683A;
+    word-break: break-all;
+}
+
+.problem {
+    background-color: #F1F0E8;
+    border: 1px solid #D5DACB;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+}
+
+.problem h5 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.tag {
+    background-color: #E3E9D8;
+    color: #52683A;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+
+/* Weather */
+
+.weather-boxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.weather-box {
+    background-color: #E8EADF;
+    border: 1px solid #D5DACB;
+    border-radius: 12px;
+    padding: 20px 26px;
+    min-width: 160px;
+}
+
+.weather-box p {
+    color: #536052;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.weather-box h4 {
+    font-size: 26px;
+}
+
+.alert-box {
+    background-color: #E8EADF;
+    border: 1px solid #D5DACB;
+    border-left: 5px solid #71864B;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+.alert-box.warning {
+    border-left-color: #B5651D;
+}
+
+
+@media (max-width: 600px) {
+
+    .page {
+        padding: 45px 6% 60px;
+    }
+
+    .page h2 {
+        font-size: 30px;
+    }
+
+    .detail-card {
+        padding: 20px;
+    }
+
+    table {
+        font-size: 12px;
+        display: block;
+        overflow-x: auto;
+    }
+
+    th, td {
+        padding: 9px 8px;
+    }
+}
+
+
+/* Login and admin pages */
+
+.hidden {
+    display: none;
+}
+
+.login-box {
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+.navbar nav span {
+    color: #E8EADF;
+    font-size: 14px;
+    margin-right: 14px;
+}
+
+.navbar nav button {
+    background: #A8C477;
+    color: #14251D;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.form-field {
+    margin-bottom: 16px;
+}
+
+.form-field label,
+.form-label {
+    display: block;
+    font-weight: 600;
+    color: #263D30;
+    margin-bottom: 6px;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #D5DACB;
+    border-radius: 6px;
+    background: #FFFFFF;
+    font-family: inherit;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.form-field small {
+    display: block;
+    color: #536052;
+    margin-top: 4px;
+}
+
+.form-buttons {
+    margin-top: 18px;
+}
+
+.form-buttons button,
+.small-button {
+    background: #263D30;
+    color: #FFFFFF;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 8px;
+}
+
+.form-buttons button.plain {
+    background: #D5DACB;
+    color: #14251D;
+}
+
+.small-button {
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+.small-button.danger {
+    background: #B3402A;
+}
+
+.tabs {
+    margin: 24px 0;
+}
+
+.tabs button {
+    background: #E8EADF;
+    color: #263D30;
+    border: 1px solid #D5DACB;
+    padding: 10px 18px;
+    border-radius: 6px;
+    margin: 0 6px 8px 0;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tabs button.active {
+    background: #263D30;
+    color: #FFFFFF;
+}
+
+.admin-form {
+    background: #E8EADF;
+    border: 1px solid #D5DACB;
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 30px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+}
+
+.check-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 6px;
+}
+
+.stat-boxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 30px;
+}
+
+.stat-box {
+    background: #E8EADF;
+    border: 1px solid #D5DACB;
+    border-radius: 10px;
+    padding: 14px 22px;
+    min-width: 130px;
+}
+
+.stat-box p {
+    margin: 0;
+    color: #536052;
+}
+
+.stat-box h4 {
+    margin: 4px 0 0;
+    font-size: 28px;
+    color: #263D30;
+}
+
+.message.success {
+    color: #2E6B2E;
+}
+
+.message.error {
+    color: #B3402A;
+}
+
+.footer-admin {
+    color: #A8C477;
+    font-size: 13px;
+}
+
+@media (max-width: 700px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}

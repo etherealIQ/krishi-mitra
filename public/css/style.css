@@ -1,0 +1,818 @@
+
+/* GENERAL STYLING */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F1F0E8;
+    color: #14251D;
+}
+
+
+/* NAVIGATION */
+
+.navbar {
+    background-color: #14251D;
+    color: #F1F0E8;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar h1 {
+    font-size: 24px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+nav a {
+    color: #F1F0E8;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #A8C477;
+}
+
+#languageButton {
+    background-color: #263D30;
+    color: #F1F0E8;
+    border: 1px solid #71836D;
+    padding: 9px 16px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 680px;
+    position: relative;
+    overflow: hidden;
+    background-color: #14251D;
+    color: #F1F0E8;
+    padding: 125px 8% 80px;
+    display: flex;
+    align-items: center;
+}
+
+/* Background image layer */
+
+.hero-background {
+    position: absolute;
+    top: -12%;
+    left: 0;
+    width: 100%;
+    height: 124%;
+
+    background-image: url("../images/hero-farm.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    z-index: 0;
+    will-change: transform;
+}
+
+/* Dark overlay */
+
+.hero-shade {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(12, 27, 19, 0.48);
+    z-index: 1;
+}
+
+/* Main content */
+
+.hero-content {
+    max-width: 620px;
+    position: relative;
+    z-index: 2;
+    will-change: transform;
+}
+
+.eyebrow {
+    color: #A8C477;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.hero h2 {
+    font-size: 58px;
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.hero h2 span {
+    display: block;
+    color: #A8C477;
+}
+
+.hero-description {
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 550px;
+    margin-bottom: 30px;
+}
+
+.primary-button {
+    display: inline-block;
+    background-color: #A8C477;
+    color: #14251D;
+    padding: 15px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.primary-button:hover {
+    background-color: #C0D694;
+    transform: translateY(-3px);
+}
+
+/* Farm information card */
+
+.hero-info {
+    position: absolute;
+    right: 8%;
+    bottom: 105px;
+    z-index: 2;
+
+    background-color: rgba(20, 37, 29, 0.88);
+    border: 1px solid rgba(168, 196, 119, 0.5);
+    padding: 25px;
+    border-radius: 12px;
+    max-width: 270px;
+
+    will-change: transform;
+}
+
+.info-label {
+    color: #A8C477;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.hero-info h3 {
+    color: #F1F0E8;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.hero-info p:last-child {
+    color: #D0D8CC;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.scroll-text {
+    position: absolute;
+    bottom: 25px;
+    left: 8%;
+    z-index: 2;
+
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #F1F0E8;
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 900px) {
+
+    .hero-info {
+        display: none;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .hero {
+        min-height: 600px;
+        padding: 85px 7% 70px;
+    }
+
+    .hero h2 {
+        font-size: 40px;
+    }
+
+}
+
+
+/* SERVICES SECTION */
+
+.services {
+    background-color: #F1F0E8;
+    padding: 110px 8%;
+}
+
+/* Section heading */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 55px;
+    gap: 40px;
+}
+
+.section-heading h2 {
+    font-size: 42px;
+    max-width: 480px;
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+.section-heading > p {
+    max-width: 390px;
+    line-height: 1.8;
+    color: #536052;
+    font-size: 15px;
+}
+
+/* Service cards layout */
+
+.service-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+/* Individual cards */
+
+.service-card {
+    position: relative;
+    background-color: #E8EADF;
+    border: 1px solid #D5DACB;
+    border-radius: 12px;
+    min-height: 260px;
+    padding: 25px 23px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    transition: transform 0.3s ease,
+                background-color 0.3s ease,
+                border-color 0.3s ease;
+
+    overflow: hidden;
+}
+
+/* Card top row */
+
+.service-top {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 38px;
+}
+
+.service-number {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #74816A;
+    font-weight: 600;
+}
+
+/* Icon */
+
+.service-icon {
+    width: 43px;
+    height: 43px;
+    background-color: #D5DFC5;
+    color: #263D30;
+    border-radius: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 23px;
+    transition: transform 0.3s ease;
+}
+
+/* Card content */
+
+.service-card h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+    color: #18291F;
+}
+
+.service-card p {
+    color: #596558;
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 250px;
+}
+
+/* Small arrow */
+
+.service-arrow {
+    margin-top: auto;
+    padding-top: 20px;
+    color: #71864B;
+    font-size: 20px;
+    transition: transform 0.3s ease;
+}
+
+/* Hover effect */
+
+.service-card:hover {
+    transform: translateY(-7px);
+    background-color: #EEF0E6;
+    border-color: #9AAA7D;
+}
+
+.service-card:hover .service-icon {
+    transform: rotate(8deg);
+}
+
+.service-card:hover .service-arrow {
+    transform: translate(4px, -4px);
+}
+
+/* Tablet layout */
+
+@media (max-width: 1100px) {
+
+    .service-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+
+    .services {
+        padding: 75px 7%;
+    }
+
+    .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .section-heading h2 {
+        font-size: 34px;
+    }
+
+    .service-container {
+        grid-template-columns: 1fr;
+    }
+
+    .service-card {
+        min-height: 230px;
+    }
+
+}
+
+
+
+
+/* MARKET INTELLIGENCE SECTION */
+
+.market {
+    background-color: #14251D;
+    color: #F1F0E8;
+    padding: 115px 8%;
+
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: center;
+    gap: 80px;
+}
+
+/* Left content */
+
+.market-content {
+    max-width: 470px;
+}
+
+.market h2 {
+    font-size: 46px;
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.market-content > p:not(.eyebrow) {
+    color: #C2CDBF;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    font-size: 15px;
+}
+
+.secondary-button {
+    display: inline-block;
+    border: 1px solid #A8C477;
+    color: #A8C477;
+    text-decoration: none;
+    padding: 14px 23px;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.secondary-button:hover {
+    background-color: #A8C477;
+    color: #14251D;
+}
+
+.market-content .market-note {
+    margin-top: 25px;
+    font-size: 12px;
+    color: #94A38F;
+}
+
+/* Dashboard panel */
+
+.market-dashboard {
+    background-color: #F1F0E8;
+    color: #18291F;
+    border-radius: 15px;
+    padding: 30px;
+    border: 1px solid #D5DACB;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
+}
+
+/* Dashboard heading */
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.dashboard-label {
+    color: #71864B;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.dashboard-header h3 {
+    font-size: 23px;
+}
+
+.sample-tag {
+    background-color: #E3E9D8;
+    color: #52683A;
+    padding: 8px 11px;
+    border-radius: 20px;
+    font-size: 9px;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+/* Commodity tabs */
+
+.commodity-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid #D9DED2;
+    padding-bottom: 15px;
+}
+
+.commodity {
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: #64715F;
+    background-color: #E8EADF;
+}
+
+.commodity.active {
+    background-color: #263D30;
+    color: #F1F0E8;
+}
+
+/* Price summary */
+
+.price-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.price-summary > div {
+    background-color: #E8EADF;
+    padding: 17px 12px;
+    border-radius: 9px;
+}
+
+.price-label {
+    color: #697564;
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.price-summary h3 {
+    font-size: 20px;
+    color: #263D30;
+}
+
+/* Market comparison table */
+
+.market-table-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.market-table-heading h4 {
+    font-size: 16px;
+}
+
+.market-table-heading span {
+    font-size: 11px;
+    color: #71806D;
+}
+
+.market-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5px;
+    border-bottom: 1px solid #DDE0D6;
+    font-size: 13px;
+}
+
+.market-row strong {
+    color: #263D30;
+    font-size: 14px;
+}
+
+.market-row-head {
+    color: #7A8774;
+    font-size: 9px;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+.market-row-head span:last-child {
+    text-align: right;
+}
+
+.dashboard-footnote {
+    color: #7A8774;
+    font-size: 10px;
+    margin-top: 18px;
+}
+
+
+/* Average price heading */
+
+.average-price-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    gap: 10px;
+}
+
+.average-price-heading h4 {
+    font-size: 16px;
+}
+
+.average-price-heading span {
+    font-size: 11px;
+    color: #71806D;
+}
+
+/* Google Sheets source indicator */
+
+.data-source {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 25px;
+    color: #64715F;
+    font-size: 12px;
+}
+
+.source-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #71864B;
+}
+
+
+/* Responsive design */
+
+@media (max-width: 1000px) {
+
+    .market {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .market-content {
+        max-width: 600px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .market {
+        padding: 75px 7%;
+    }
+
+    .market h2 {
+        font-size: 35px;
+    }
+
+    .market-dashboard {
+        padding: 20px 15px;
+    }
+
+    .price-summary {
+        gap: 7px;
+    }
+
+    .price-summary > div {
+        padding: 13px 8px;
+    }
+
+    .price-summary h3 {
+        font-size: 16px;
+    }
+
+    .price-label {
+        font-size: 8px;
+    }
+
+    .market-table {
+        overflow-x: auto;
+    }
+
+}
+
+
+/* ABOUT SECTION */
+
+.about {
+    background-color: #E5E8DC;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.about h2 {
+    font-size: 38px;
+    max-width: 650px;
+    margin: auto auto 20px;
+}
+
+.about > p:last-child {
+    color: #536052;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: auto;
+}
+
+
+/* FOOTER */
+
+footer {
+    background-color: #14251D;
+    color: #F1F0E8;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+footer h2 {
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: #B8C8B4;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .service-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-info {
+        display: none;
+    }
+
+    .market {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .market-visual {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .hero {
+        padding: 85px 7% 70px;
+    }
+
+    .hero h2 {
+        font-size: 40px;
+    }
+
+    .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .section-heading h2,
+    .market h2,
+    .about h2 {
+        font-size: 32px;
+    }
+
+    .service-container {
+        grid-template-columns: 1fr;
+    }
+
+    .services,
+    .market {
+        padding: 70px 7%;
+    }
+
+}
+
+
+/* LINKS AND LIVE PRICE OVERVIEW */
+
+a.service-card {
+    text-decoration: none;
+    color: inherit;
+}
+
+nav a.active {
+    color: #A8C477;
+}
+
+.dashboard-message {
+    color: #536052;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.commodity {
+    cursor: pointer;
+}

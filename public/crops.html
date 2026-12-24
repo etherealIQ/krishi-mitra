@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!-- Crop Advisory page: crops, seasons, cultivation guidance and common pests and diseases (data from MySQL). -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Advisory | Krishi Mitra</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <h1 id="websiteName">🌿 Krishi Mitra</h1>
+
+        <nav>
+            <a href="index.html" id="navHome">Home</a>
+            <a href="prices.html" id="navPrices">Market Prices</a>
+            <a href="crops.html" id="navCrops" class="active">Crop Advisory</a>
+            <a href="schemes.html" id="navSchemes">Schemes</a>
+            <a href="weather.html" id="navWeather">Weather</a>
+
+            <button id="languageButton">ಕನ್ನಡ</button>
+        </nav>
+
+    </header>
+
+
+    <main class="page">
+
+        <p class="eyebrow" id="pageLabel">CULTIVATION</p>
+        <h2 id="pageHeading">Crop Advisory</h2>
+        <p class="page-intro" id="pageIntro">Choose a crop to read soil, sowing, irrigation and fertilizer guidance, and its common pests and diseases.</p>
+
+        <div class="filter-row">
+            <label for="seasonSelect" id="selectLabel">Season</label>
+            <select id="seasonSelect"></select>
+        </div>
+
+        <p class="message" id="cropMessage"></p>
+
+        <div class="choice-list" id="cropList"></div>
+
+        <div class="detail-card" id="cropDetail"></div>
+
+    </main>
+
+    <footer>
+        <h2>🌿 Krishi Mitra</h2>
+        <p id="footerTagline">Your Trusted Companion in Agriculture</p>
+        <p id="footerCopy">© 2026 Krishi Mitra</p>
+        <p><a href="login.html" id="footerAdmin" class="footer-admin">Admin Login</a></p>
+    </footer>
+
+    <script src="js/language.js"></script>
+    <script src="js/crops.js"></script>
+
+</body>
+</html>

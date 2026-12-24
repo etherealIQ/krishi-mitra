@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<!-- Home page of Krishi Mitra: hero, services, live price overview and about section. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishi Mitra | Agriculture Platform</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+
+        <h1 id="websiteName">🌿 Krishi Mitra</h1>
+
+        <nav>
+            <a href="index.html" id="navHome" class="active">Home</a>
+            <a href="prices.html" id="navPrices">Market Prices</a>
+            <a href="crops.html" id="navCrops">Crop Advisory</a>
+            <a href="schemes.html" id="navSchemes">Schemes</a>
+            <a href="weather.html" id="navWeather">Weather</a>
+
+            <button id="languageButton">ಕನ್ನಡ</button>
+        </nav>
+
+    </header>
+
+
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+
+    <!-- Background image layer -->
+    <div class="hero-background" id="heroBackground"></div>
+
+    <!-- Dark overlay for text readability -->
+    <div class="hero-shade"></div>
+
+    <div class="hero-content" id="heroContent">
+
+        <p class="eyebrow" id="heroLabel">
+            AGRICULTURE · INFORMATION · GROWTH
+        </p>
+
+        <h2 id="mainHeading">
+            Better decisions.
+            <span>Better harvests.</span>
+        </h2>
+
+        <p class="hero-description" id="mainDescription">
+            The information farmers need — market prices,
+            crop guidance, government schemes and weather
+            updates, all in one place.
+        </p>
+
+        <a href="#services" class="primary-button" id="exploreButton">
+            Explore Services →
+        </a>
+
+    </div>
+
+    <div class="hero-info" id="heroInfo">
+        <p class="info-label" id="infoLabel">YOUR FARM, YOUR ADVANTAGE</p>
+        <h3 id="insightHeading">Farm Information</h3>
+        <p id="insightDescription">
+            Everything your farm needs, in one place.
+        </p>
+    </div>
+
+    <div class="scroll-text" id="scrollText">SCROLL TO EXPLORE ↓</div>
+
+</section>
+
+
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+
+        <div class="section-heading">
+
+            <div>
+                <p class="eyebrow" id="servicesLabel">OUR SERVICES</p>
+
+                <h2 id="servicesHeading">
+                    Everything your farm needs.
+                </h2>
+            </div>
+
+            <p id="servicesDescription">
+                A complete set of tools and information to
+                help you plan, grow and make better decisions.
+            </p>
+
+        </div>
+
+
+        
+<div class="service-container">
+
+    <a class="service-card" href="prices.html" id="cardPrices">
+        <div class="service-top">
+            <span class="service-number" id="tagPrices">01 / MARKET</span>
+            <div class="service-icon">↗</div>
+        </div>
+        <h3 id="apmcHeading">APMC Price Discovery</h3>
+        <p id="apmcDescription">
+            Check and compare agricultural market prices.
+        </p>
+        <span class="service-arrow">↗</span>
+    </a>
+
+    <a class="service-card" href="crops.html" id="cardCrops">
+        <div class="service-top">
+            <span class="service-number" id="tagCrops">02 / CULTIVATION</span>
+            <div class="service-icon">♧</div>
+        </div>
+        <h3 id="cropHeading">Crop Advisory</h3>
+        <p id="cropDescription">
+            Get practical guidance for crop cultivation and care.
+        </p>
+        <span class="service-arrow">↗</span>
+    </a>
+
+    <a class="service-card" href="schemes.html" id="cardSchemes">
+        <div class="service-top">
+            <span class="service-number" id="tagSchemes">03 / SUPPORT</span>
+            <div class="service-icon">⌂</div>
+        </div>
+        <h3 id="schemeHeading">Government Schemes</h3>
+        <p id="schemeDescription">
+            Find agricultural schemes and check eligibility.
+        </p>
+        <span class="service-arrow">↗</span>
+    </a>
+
+    <a class="service-card" href="weather.html" id="cardWeather">
+        <div class="service-top">
+            <span class="service-number" id="tagWeather">04 / FORECAST</span>
+            <div class="service-icon">☼</div>
+        </div>
+        <h3 id="weatherHeading">Weather Updates</h3>
+        <p id="weatherDescription">
+            Get weather forecasts for your location.
+        </p>
+        <span class="service-arrow">↗</span>
+    </a>
+
+</div>
+
+
+    </section>
+
+
+
+
+<!-- Market Intelligence Section -->
+
+<section class="market" id="market">
+
+    <div class="market-content">
+
+        <p class="eyebrow" id="marketLabel">
+            MARKET INTELLIGENCE
+        </p>
+
+        <h2 id="marketHeading">
+            Know your market before you sell.
+        </h2>
+
+        <p id="marketDescription">
+            Access agricultural market information
+            and understand minimum, maximum and average
+            commodity prices in one place.
+        </p>
+
+        <a href="prices.html" class="secondary-button" id="marketButton">
+            Explore Market Prices →
+        </a>
+
+        <p class="market-note" id="marketNote">
+            Helping farmers make informed selling decisions.
+        </p>
+
+    </div>
+
+
+    <!-- Market Overview (prices come from /api/prices) -->
+
+    <div class="market-dashboard">
+
+        <div class="dashboard-header">
+
+            <div>
+                <p class="dashboard-label" id="dashboardLabel">MARKET OVERVIEW</p>
+                <h3 id="dashboardTitle">Commodity Prices</h3>
+            </div>
+
+            <span class="sample-tag" id="demoTag">AGMARKNET DATA</span>
+
+        </div>
+
+        <div class="commodity-tabs" id="commodityTabs"></div>
+
+        <p class="dashboard-message" id="dashboardMessage"></p>
+
+        <div class="average-price-heading">
+            <h4 id="priceOverview">Price Overview</h4>
+            <span id="perQuintal">Price per quintal</span>
+        </div>
+
+        <div class="price-summary">
+
+            <div>
+                <p class="price-label" id="labelMin">MINIMUM PRICE</p>
+                <h3 id="minPrice">-</h3>
+            </div>
+
+            <div>
+                <p class="price-label" id="labelMax">MAXIMUM PRICE</p>
+                <h3 id="maxPrice">-</h3>
+            </div>
+
+            <div>
+                <p class="price-label" id="labelAvg">AVERAGE PRICE</p>
+                <h3 id="avgPrice">-</h3>
+            </div>
+
+        </div>
+
+        <div class="data-source">
+            <span class="source-dot"></span>
+            <span id="dashboardSource">Source: Agmarknet (Government of India)</span>
+        </div>
+
+        <p class="dashboard-footnote" id="dashboardFootnote">
+            Real wholesale mandi prices · ₹ per quintal
+        </p>
+
+    </div>
+
+</section>
+
+
+
+
+    <!-- About Section -->
+    <section class="about" id="about">
+
+        <p class="eyebrow" id="aboutLabel">ABOUT Krishi Mitra</p>
+
+        <h2 id="aboutHeading">
+            Information that helps farmers grow.
+        </h2>
+
+        <p id="aboutDescription">
+            Bringing agricultural market information,
+            crop guidance, government schemes and weather
+            updates together in one accessible platform.
+        </p>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <h2>🌿 Krishi Mitra</h2>
+        <p id="footerTagline">Your Trusted Companion in Agriculture</p>
+        <p id="footerCopy">© 2026 Krishi Mitra</p>
+        <p><a href="login.html" id="footerAdmin" class="footer-admin">Admin Login</a></p>
+    </footer>
+
+
+    <script src="js/language.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+</html>

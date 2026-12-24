@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!-- Weather page: current weather, 7-day forecast and farming alerts for Hubli-Dharwad (live from Open-Meteo). -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather | Krishi Mitra</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <h1 id="websiteName">🌿 Krishi Mitra</h1>
+
+        <nav>
+            <a href="index.html" id="navHome">Home</a>
+            <a href="prices.html" id="navPrices">Market Prices</a>
+            <a href="crops.html" id="navCrops">Crop Advisory</a>
+            <a href="schemes.html" id="navSchemes">Schemes</a>
+            <a href="weather.html" id="navWeather" class="active">Weather</a>
+
+            <button id="languageButton">ಕನ್ನಡ</button>
+        </nav>
+
+    </header>
+
+
+    <main class="page">
+
+        <p class="eyebrow" id="pageLabel">FORECAST</p>
+        <h2 id="pageHeading">Weather</h2>
+        <p class="page-intro" id="pageIntro">Hubli-Dharwad weather and farming alerts.</p>
+
+        <h3 id="currentHeading">Current Weather</h3>
+        <p class="message" id="currentMessage"></p>
+        <div class="weather-boxes" id="currentBoxes"></div>
+
+        <h3 id="alertsHeading">Weather Alerts</h3>
+        <p class="small-note" id="alertsNote">These alerts are made by Krishi Mitra from the forecast using fixed limits. They are not official IMD warnings.</p>
+        <p class="message" id="alertsMessage"></p>
+        <div id="alertsList"></div>
+
+        <h3 id="forecastHeading">7-Day Forecast</h3>
+        <p class="message" id="forecastMessage"></p>
+        <table id="forecastTable">
+            <thead>
+                <tr>
+                    <th id="colDate">Date</th>
+                    <th id="colMax">Max Temp (°C)</th>
+                    <th id="colMin">Min Temp (°C)</th>
+                    <th id="colRain">Rainfall (mm)</th>
+                </tr>
+            </thead>
+            <tbody id="forecastBody"></tbody>
+        </table>
+
+        <p class="small-note" id="weatherSource">Source: Open-Meteo.</p>
+
+    </main>
+
+    <footer>
+        <h2>🌿 Krishi Mitra</h2>
+        <p id="footerTagline">Your Trusted Companion in Agriculture</p>
+        <p id="footerCopy">© 2026 Krishi Mitra</p>
+        <p><a href="login.html" id="footerAdmin" class="footer-admin">Admin Login</a></p>
+    </footer>
+
+    <script src="js/language.js"></script>
+    <script src="js/weather.js"></script>
+
+</body>
+</html>

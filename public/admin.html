@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<!-- Admin dashboard: the Admin adds, edits and deletes data (saved in MySQL). The Manager can only view. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | Krishi Mitra</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <h1 id="websiteName">🌿 Krishi Mitra Admin</h1>
+
+        <nav>
+            <span id="adminInfo"></span>
+            <a href="index.html" id="viewSite">View website</a>
+            <button id="logoutButton" onclick="logout()">Logout</button>
+        </nav>
+
+    </header>
+
+    <main class="page">
+
+        <p class="eyebrow" id="roleLabel">ADMIN AREA</p>
+        <h2 id="pageHeading">Dashboard</h2>
+        <p class="page-intro" id="pageIntro"></p>
+
+        <p class="message" id="adminMessage"></p>
+
+        <div class="tabs" id="adminTabs">
+            <button id="tab_overview" class="active" onclick="showTab('overview')">Overview</button>
+            <button id="tab_crops" onclick="showTab('crops')">Crops</button>
+            <button id="tab_problems" onclick="showTab('problems')">Pests and Diseases</button>
+            <button id="tab_schemes" onclick="showTab('schemes')">Schemes</button>
+            <button id="tab_documents" onclick="showTab('documents')">Documents</button>
+        </div>
+
+
+        <!-- Overview: visible to Admin and Manager -->
+        <section id="section_overview">
+
+            <div class="stat-boxes">
+                <div class="stat-box"><p>Crops</p><h4 id="countCrops">0</h4></div>
+                <div class="stat-box"><p>Pests and Diseases</p><h4 id="countProblems">0</h4></div>
+                <div class="stat-box"><p>Schemes</p><h4 id="countSchemes">0</h4></div>
+                <div class="stat-box"><p>Documents</p><h4 id="countDocuments">0</h4></div>
+                <div class="stat-box"><p>Users</p><h4 id="countUsers">0</h4></div>
+            </div>
+
+            <h3>Crops</h3>
+
+        <table id="overviewCropTable">
+            <thead><tr><th>Crop</th><th>Season</th><th>Added by</th><th>Added on</th></tr></thead>
+            <tbody id="overviewCropBody"></tbody>
+        </table>
+
+            <h3>Schemes</h3>
+
+        <table id="overviewSchemeTable">
+            <thead><tr><th>Scheme</th><th>Category</th><th>Added by</th><th>Added on</th></tr></thead>
+            <tbody id="overviewSchemeBody"></tbody>
+        </table>
+
+            <h3>Users and Roles</h3>
+
+        <table id="overviewUserTable">
+            <thead><tr><th>Username</th><th>Name</th><th>Role</th></tr></thead>
+            <tbody id="overviewUserBody"></tbody>
+        </table>
+
+        </section>
+
+
+        <!-- Crops: Admin only -->
+        <section id="section_crops" class="hidden">
+            <h3>All crops</h3>
+
+        <table id="cropTable">
+            <thead><tr><th>ID</th><th>Crop</th><th>Season</th><th>Days</th><th>Pests and diseases</th><th>Added by</th><th>Actions</th></tr></thead>
+            <tbody id="cropBody"></tbody>
+        </table>
+
+
+        <h4 id="cropFormTitle">Add new crop</h4>
+        <div class="admin-form" id="cropForm">
+            <div class="form-grid">
+                <div class="form-field">
+                    <label for="crop_name_en">Crop name (English)</label>
+                    <input type="text" id="crop_name_en">
+                </div>
+                <div class="form-field">
+                    <label for="crop_name_kn">Crop name (Kannada)</label>
+                    <input type="text" id="crop_name_kn">
+                </div>
+                <div class="form-field">
+                    <label for="season_id">Season</label>
+                    <select id="season_id"></select>
+                </div>
+                <div class="form-field">
+                    <label for="duration_days">Duration (days)</label>
+                    <input type="number" id="duration_days">
+                </div>
+                <div class="form-field">
+                    <label for="soil_en">Soil (English)</label>
+                    <textarea id="soil_en" rows="3"></textarea>
+                </div>
+                <div class="form-field">
+                    <label for="soil_kn">Soil (Kannada)</label>
+                    <textarea id="soil_kn" rows="3"></textarea>
+                </div>
+                <div class="form-field">
+                    <label for="sowing_en">Sowing (English)</label>
+                    <textarea id="sowing_en" rows="3"></textarea>
+                </div>
+                <div class="form-field">
+                    <label for="sowing_kn">Sowing (Kannada)</label>
+                    <textarea id="sowing_kn" rows="3"></textarea>
+                </div>
+                <div class="form-field">
+                    <label for="irrigation_en">Irrigation (English)</label>
+                    <textarea id="irrigation_en" rows="3"></textarea>
+                </div>
+                <div class="form-field">
+                    <label for="irrigation_kn">Irrigation (Kannada)</label>
+                    <textarea id="irrigation_kn" rows="3"></textarea>
+                </div>
+                <div class="form-field">
+                    <label for="fertilizer_en">Fertilizer (English)</label>
+                    <textarea id="fertilizer_en" rows="3"></textarea>
+                </div>
+                <div class="form-field">
+                    <label for="fertilizer_kn">Fertilizer (Kannada)</label>
+                    <textarea id="fertilizer_kn" rows="3"></textarea>
+                </div>
+            </div>
+            <p class="form-label">Pests and diseases of this crop</p>
+            <div class="check-list" id="problemChecks"></div>
+            <div class="form-buttons">
+                <button type="button" id="saveCrop" onclick="saveForm('crop')">Save crop</button>
+                <button type="button" id="cancelCrop" class="plain" onclick="clearForm('crop')">Clear form</button>
+            </div>
+        </div>
+
+        </section>
+
+
+        <!-- Pests and diseases: Admin only -->
+        <section id="section_problems" class="hidden">
+            <h3>All pests and diseases</h3>
+
+        <table id="problemTable">
+            <thead><tr><th>ID</th><th>Name</th><th>Type</th><th>Actions</th></tr></thead>
+            <tbody id="problemBody"></tbody>
+        </table>
+
+
+        <h4 id="problemFormTitle">Add new pest or disease</h4>
+        <div class="admin-form" id="problemForm">
+            <div class="form-grid">
+                <div class="form-field">
+                    <label for="problem_name_en">Name (English)</label>
+                    <input type="text" id="problem_name_en">
+                </div>
+                <div class="form-field">
+                    <label for="problem_name_kn">Name (Kannada)</label>
+                    <input type="text" id="problem_name_kn">
+                </div>
+                <div class="form-field">
+                    <label for="problem_type">Type</label>
+                    <select id="problem_type"><option value="Pest">Pest</option><option value="Disease">Disease</option></select>
+                </div>
+                <div class="form-field"></div>
+                <div class="form-field">
+                    <label for="symptoms_en">Symptoms (English)</label>
+                    <textarea id="symptoms_en" rows="3"></textarea>
+                </div>
+                <div class="form-field">
+                    <label for="symptoms_kn">Symptoms (Kannada)</label>
+                    <textarea id="symptoms_kn" rows="3"></textarea>
+                </div>
+                <div class="form-field">
+                    <label for="control_en">Control (English)</label>
+                    <textarea id="control_en" rows="3"></textarea>
+                </div>
+                <div class="form-field">
+                    <label for="control_kn">Control (Kannada)</label>
+                    <textarea id="control_kn" rows="3"></textarea>
+                </div>
+            </div>
+
+            <div class="form-buttons">
+                <button type="button" id="saveProblem" onclick="saveForm('problem')">Save pest or disease</button>
+                <button type="button" id="cancelProblem" class="plain" onclick="clearForm('problem')">Clear form</button>
+            </div>
+        </div>
+
+        </section>
+
+
+        <!-- Schemes: Admin only -->
+        <section id="section_schemes" class="hidden">
+            <h3>All schemes</h3>
+
+        <table id="schemeTable">
+            <thead><tr><th>ID</th><th>Scheme</th><th>Category</th><th>Year</th><th>Documents</th><th>Added by</th><th>Actions</th></tr></thead>
+            <tbody id="schemeBody"></tbody>
+        </table>
+
+
+        <h4 id="schemeFormTitle">Add new scheme</h4>
+        <div class="admin-form" id="schemeForm">
+            <div class="form-grid">
+                <div class="form-field">
+                    <label for="scheme_name_en">Scheme name (English)</label>
+                    <input type="text" id="scheme_name_en">
+                </div>
+                <div class="form-field">
+                    <label for="scheme_name_kn">Scheme name (Kannada)</label>
+                    <input type="text" id="scheme_name_kn">
+                </div>
+                <div class="form-field">
+                    <label for="category_en">Category (English)</label>
+                    <input type="text" id="category_en">
+                </div>
+                <div class="form-field">
+                    <label for="category_kn">Category (Kannada)</label>
+                    <input type="text" id="category_kn">
+                </div>
+                <div class="form-field">
+                    <label for="launch_year">Launch year</label>
+                    <input type="number" id="launch_year">
+                </div>
+                <div class="form-field">
+                    <label for="official_link">Official link</label>
+                    <input type="text" id="official_link">
+                </div>
+                <div class="form-field">
+                    <label for="purpose_en">What it does (English)</label>
+                    <textarea id="purpose_en" rows="3"></textarea>
+                </div>
+                <div class="form-field">
+                    <label for="purpose_kn">What it does (Kannada)</label>
+                    <textarea id="purpose_kn" rows="3"></textarea>
+                </div>
+                <div class="form-field">
+                    <label for="eligibility_en">Who can apply (English)</label>
+                    <textarea id="eligibility_en" rows="3"></textarea>
+                </div>
+                <div class="form-field">
+                    <label for="eligibility_kn">Who can apply (Kannada)</label>
+                    <textarea id="eligibility_kn" rows="3"></textarea>
+                </div>
+                <div class="form-field">
+                    <label for="how_to_apply_en">How to apply (English)</label>
+                    <textarea id="how_to_apply_en" rows="3"></textarea><small>Write each step on the same line and separate steps with the | sign</small>
+                </div>
+                <div class="form-field">
+                    <label for="how_to_apply_kn">How to apply (Kannada)</label>
+                    <textarea id="how_to_apply_kn" rows="3"></textarea><small>Write each step on the same line and separate steps with the | sign</small>
+                </div>
+                <div class="form-field">
+                    <label for="where_to_apply_en">Where to apply (English)</label>
+                    <textarea id="where_to_apply_en" rows="3"></textarea>
+                </div>
+                <div class="form-field">
+                    <label for="where_to_apply_kn">Where to apply (Kannada)</label>
+                    <textarea id="where_to_apply_kn" rows="3"></textarea>
+                </div>
+            </div>
+            <p class="form-label">Documents needed</p>
+            <div class="check-list" id="documentChecks"></div>
+            <div class="form-buttons">
+                <button type="button" id="saveScheme" onclick="saveForm('scheme')">Save scheme</button>
+                <button type="button" id="cancelScheme" class="plain" onclick="clearForm('scheme')">Clear form</button>
+            </div>
+        </div>
+
+        </section>
+
+
+        <!-- Documents: Admin only -->
+        <section id="section_documents" class="hidden">
+            <h3>All documents</h3>
+
+        <table id="documentTable">
+            <thead><tr><th>ID</th><th>Document (English)</th><th>Document (Kannada)</th><th>Actions</th></tr></thead>
+            <tbody id="documentBody"></tbody>
+        </table>
+
+
+        <h4 id="documentFormTitle">Add new document</h4>
+        <div class="admin-form" id="documentForm">
+            <div class="form-grid">
+                <div class="form-field">
+                    <label for="document_name_en">Document name (English)</label>
+                    <input type="text" id="document_name_en">
+                </div>
+                <div class="form-field">
+                    <label for="document_name_kn">Document name (Kannada)</label>
+                    <input type="text" id="document_name_kn">
+                </div>
+            </div>
+
+            <div class="form-buttons">
+                <button type="button" id="saveDocument" onclick="saveForm('document')">Save document</button>
+                <button type="button" id="cancelDocument" class="plain" onclick="clearForm('document')">Clear form</button>
+            </div>
+        </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/admin.js"></script>
+
+</body>
+</html>
