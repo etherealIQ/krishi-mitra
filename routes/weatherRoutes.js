@@ -17,8 +17,20 @@ var HIGH_TEMP_C = 35;
 var LOW_TEMP_C = 10;
 
 
-// Sends the request to Open-Meteo and returns the JSON data
-async function callApi(url) {
+// Answers are remembered for 30 minutes. This keeps the page fast and stops us from
+// sending too many requests (a shared hosting server can get "status 429 = too many requests").
+var savedAnswers = {};
+var SAVE_MINUTES = 30;
+
+
+// Waits for some milliseconds
+function wait(ms) {
+    return new Promise(function(resolve) { setTimeout(resolve, ms); });
+}
+
+
+// Asks Open-Meteo once. Returns the JSON data
+async function askOnce(url) {
     var response;
 
     // Network error (no internet, server down)
@@ -31,10 +43,49 @@ async function callApi(url) {
 
     // Unsuccessful response (status is not 200-299)
     if (response.ok == false) {
-        throw new Error("Weather service returned status " + response.status);
+        var problem = new Error("Weather service returned status " + response.status);
+        problem.status = response.status;
+        throw problem;
     }
 
     return await response.json();
+}
+
+
+// Sends the request to Open-Meteo and returns the JSON data.
+// Uses the remembered answer if it is new, tries again if the service is busy (429 or 5xx),
+// and uses the older remembered answer if the service keeps failing.
+async function callApi(url) {
+    var saved = savedAnswers[url];
+
+    if (saved != undefined && Date.now() - saved.time < SAVE_MINUTES * 60000) {
+        return saved.data;
+    }
+
+    var lastError;
+
+    for (var attempt = 1; attempt <= 3; attempt++) {
+        try {
+            var data = await askOnce(url);
+            savedAnswers[url] = { data: data, time: Date.now() };
+            return data;
+        }
+        catch (error) {
+            lastError = error;
+
+            var busy = error.status == 429 || error.status >= 500;
+            if (busy == false || attempt == 3) {
+                break;
+            }
+            await wait(attempt * 1500);
+        }
+    }
+
+    if (saved != undefined) {
+        return saved.data;
+    }
+
+    throw lastError;
 }
 
 
