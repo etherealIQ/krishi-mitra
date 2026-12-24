@@ -1,6 +1,6 @@
 # Krishi Mitra - Your Trusted Companion in Agriculture
 
-**Live website:** `PASTE-THE-DEPLOYED-LINK-HERE`
+**Live website:** https://krishi-mitra-om07.onrender.com
 
 ## 1. Project description
 
